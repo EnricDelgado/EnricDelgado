@@ -1,0 +1,42 @@
+name: Profile cards
+
+# Redraws the activity card and the side-project stickers once a day.
+# Everything it reads is public: the profile's contribution graph and
+# achievements page, and the account's public repositories.
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Render cards
+        run: |
+          pip install --quiet fonttools brotli
+          python3 assets/gen_stats.py
+          python3 assets/gen_projects.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add metrics/github-stats.svg assets/projects README.md
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update profile cards [skip ci]"
+            git push
+          fi
