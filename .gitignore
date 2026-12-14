@@ -1,0 +1,75 @@
+# This repo is PUBLIC (it renders github.com/EnricDelgado).
+# Only the generated, reviewed assets referenced by README.md should ever be committed.
+# Note: .gitignore stops new files from being added; it does not hide anything already committed.
+
+# --- Company / work material -------------------------------------------------
+# Raw gameplay captures used to build the GIF cards
+assets/games/src/
+# Any loose video, recording or capture anywhere in the repo
+*.mp4
+*.mov
+*.m4v
+*.webm
+*.mkv
+*.avi
+# Game builds and packages
+*.apk
+*.aab
+*.ipa
+*.unitypackage
+# Art / design source files
+*.psd
+*.psb
+*.kra
+*.blend
+*.blend1
+*.fbx
+*.spp
+*.sbs
+*.sbsar
+*.fig
+*.sketch
+*.aep
+# Drop zones for anything that must stay local
+private/
+internal/
+confidential/
+work/
+drafts/
+
+# --- Secrets ---------------------------------------------------------------
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.keystore
+*.jks
+*.mobileprovision
+credentials*.json
+*token*
+!assets/**/*.py
+
+# --- Unity (in case a project gets opened here) ------------------------------
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+
+# --- Local tooling ----------------------------------------------------------
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.claude/settings.local.json
+.vscode/
+.idea/
+*.log
+
+# --- OS ---------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
